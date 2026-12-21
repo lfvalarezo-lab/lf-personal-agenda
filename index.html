@@ -75,6 +75,24 @@
       </div>
       <p id="timeline-note" class="empty"></p>
     </div>
+
+    <section class="outlook">
+      <button id="toggle-outlook" class="link">📅 Ver mis tareas en el calendario de Outlook</button>
+      <div id="outlook-panel" class="card" hidden>
+        <p>Tus tareas <strong>pendientes con fecha</strong> aparecerán en Outlook como eventos de todo el día. Outlook las actualiza solo cada pocas horas.</p>
+        <p class="muted">Este enlace es privado: no lo compartas.</p>
+        <div class="copy-row">
+          <input id="outlook-url" type="text" readonly value="Cargando…">
+          <button id="copy-outlook" type="button">Copiar</button>
+        </div>
+        <ol>
+          <li>Abre Outlook en el navegador (outlook.com u outlook.office.com) y ve al <strong>Calendario</strong>.</li>
+          <li>Haz clic en <strong>Agregar calendario</strong> → <strong>Suscribirse desde la web</strong>.</li>
+          <li>Pega el enlace, ponle de nombre <strong>Mi Agenda</strong> y elige un color.</li>
+          <li>Haz clic en <strong>Importar</strong>.</li>
+        </ol>
+      </div>
+    </section>
   </main>
 
   <script type="module" src="app.js"></script>

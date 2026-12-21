@@ -123,3 +123,13 @@ h2 button.link { color: var(--muted); }
 
 .empty, .status { color: var(--muted); text-align: center; }
 .error { color: var(--danger); margin: 0; }
+
+/* Enlace para Outlook */
+.outlook { margin-top: 32px; }
+.outlook .link { font-size: .95rem; }
+.outlook .card { margin-top: 10px; gap: 10px; font-size: .95rem; }
+.outlook p, .outlook ol { margin: 0; }
+.outlook ol { padding-left: 20px; display: grid; gap: 6px; }
+.muted { color: var(--muted); font-size: .85rem; }
+.copy-row { display: flex; gap: 8px; }
+.copy-row input { font-size: .8rem; padding: 10px; }

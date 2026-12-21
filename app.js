@@ -342,6 +342,27 @@ $('tab-list').addEventListener('click', () => showTab('list'));
 $('tab-timeline').addEventListener('click', () => showTab('timeline'));
 showTab(localStorage.getItem('agenda-tab') || 'list');
 
+// ---------- Enlace para Outlook ----------
+
+async function loadOutlookLink() {
+  let { data, error } = await db.from('calendar_feeds').select('token').maybeSingle();
+  if (!error && !data) ({ data, error } = await db.from('calendar_feeds').insert({}).select('token').single());
+  $('outlook-url').value = error
+    ? 'Aún no está activado (falta correr supabase/03_calendario.sql).'
+    : `${SUPABASE_URL}/functions/v1/calendario?token=${data.token}`;
+}
+$('toggle-outlook').addEventListener('click', () => {
+  const panel = $('outlook-panel');
+  panel.hidden = !panel.hidden;
+  if (!panel.hidden) loadOutlookLink();
+});
+$('copy-outlook').addEventListener('click', async () => {
+  const url = $('outlook-url').value;
+  try { await navigator.clipboard.writeText(url); } catch { $('outlook-url').select(); document.execCommand('copy'); }
+  $('copy-outlook').textContent = '¡Copiado!';
+  setTimeout(() => ($('copy-outlook').textContent = 'Copiar'), 2000);
+});
+
 $('toggle-done').addEventListener('click', () => {
   $('done').hidden = !$('done').hidden;
 });
