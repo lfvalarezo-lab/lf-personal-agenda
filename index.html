@@ -36,24 +36,45 @@
     </header>
 
     <form id="add-form" class="add">
-      <input id="new-task" type="text" placeholder="¿Qué tienes que hacer?" autocomplete="off" required>
-      <button type="submit" aria-label="Agregar">+</button>
+      <div class="add-row">
+        <input id="new-task" type="text" placeholder="¿Qué tienes que hacer?" autocomplete="off" required>
+        <button type="submit" aria-label="Agregar">+</button>
+      </div>
+      <div class="due-row">
+        <span>Fecha límite:</span>
+        <button type="button" id="no-date" class="chip active">Sin fecha</button>
+        <input id="new-due" type="date" aria-label="Fecha límite">
+      </div>
     </form>
+
+    <nav class="tabs">
+      <button id="tab-list" class="tab active">Lista</button>
+      <button id="tab-timeline" class="tab">Próximos 3 meses</button>
+    </nav>
 
     <p id="status" class="status" hidden></p>
 
-    <section>
-      <h2>Pendientes <span id="pending-count" class="count"></span></h2>
-      <ul id="pending" class="tasks"></ul>
-      <p id="empty" class="empty" hidden>Nada pendiente 🎉</p>
-    </section>
+    <div id="list-view">
+      <section>
+        <h2>Pendientes <span id="pending-count" class="count"></span></h2>
+        <ul id="pending" class="tasks"></ul>
+        <p id="empty" class="empty" hidden>Nada pendiente 🎉</p>
+      </section>
 
-    <section>
-      <h2>
-        <button id="toggle-done" class="link">Hechas <span id="done-count" class="count"></span> ▾</button>
-      </h2>
-      <ul id="done" class="tasks" hidden></ul>
-    </section>
+      <section>
+        <h2>
+          <button id="toggle-done" class="link">Hechas <span id="done-count" class="count"></span> ▾</button>
+        </h2>
+        <ul id="done" class="tasks" hidden></ul>
+      </section>
+    </div>
+
+    <div id="timeline-view" hidden>
+      <div class="timeline-scroll">
+        <div id="timeline" class="timeline"></div>
+      </div>
+      <p id="timeline-note" class="empty"></p>
+    </div>
   </main>
 
   <script type="module" src="app.js"></script>

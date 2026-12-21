@@ -6,6 +6,7 @@ create table if not exists public.tasks (
   title       text not null check (char_length(title) between 1 and 500),
   done        boolean not null default false,
   done_at     timestamptz,
+  due_date    date,
   created_at  timestamptz not null default now()
 );
 
