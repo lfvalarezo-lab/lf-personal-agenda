@@ -19,5 +19,8 @@ create policy "Crear mis tareas"   on public.tasks for insert with check (auth.u
 create policy "Editar mis tareas"  on public.tasks for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
 create policy "Borrar mis tareas"  on public.tasks for delete using (auth.uid() = user_id);
 
+-- Permiso para que los usuarios con sesión iniciada usen la tabla.
+grant select, insert, update, delete on public.tasks to authenticated;
+
 -- Sincronización en vivo entre celular y PC.
 alter publication supabase_realtime add table public.tasks;
