@@ -38,17 +38,27 @@ function buildIcs(tasks: { id: string; title: string; due_date: string }[]) {
     'REFRESH-INTERVAL;VALUE=DURATION:PT1H',
     'X-PUBLISHED-TTL:PT1H',
   ];
+  // Una sola entrada por día: si vencen varias tareas el mismo día, se agrupan.
+  const byDay = new Map<string, { id: string; title: string }[]>();
   for (const t of tasks) {
-    const day = t.due_date.replaceAll('-', '');
-    const [y, m, d] = t.due_date.split('-').map(Number);
+    if (!byDay.has(t.due_date)) byDay.set(t.due_date, []);
+    byDay.get(t.due_date)!.push(t);
+  }
+  for (const [date, list] of byDay) {
+    const day = date.replaceAll('-', '');
+    const [y, m, d] = date.split('-').map(Number);
     const next = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10).replaceAll('-', '');
+    const one = list.length === 1;
+    const summary = one ? '☐ ' + list[0].title : `📋 ${list.length} tareas vencen`;
+    const description = list.map((t) => '☐ ' + t.title).join('\n');
     lines.push(
       'BEGIN:VEVENT',
-      `UID:${t.id}@mi-agenda`,
+      `UID:${one ? list[0].id : 'dia-' + day}@mi-agenda`,
       `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${day}`,
       `DTEND;VALUE=DATE:${next}`,
-      `SUMMARY:${escapeText('☐ ' + t.title)}`,
+      `SUMMARY:${escapeText(summary)}`,
+      `DESCRIPTION:${escapeText(description)}`,
       'TRANSP:TRANSPARENT',
       'END:VEVENT',
     );
