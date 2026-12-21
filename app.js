@@ -49,7 +49,7 @@ async function loadTasks() {
     .from('tasks')
     .select('*')
     .order('created_at', { ascending: false });
-  if (error) return showStatus('No se pudieron cargar las tareas. ¿Hay internet?');
+  if (error) return showStatus('No se pudieron cargar las tareas. Detalle: ' + (error.message || error.code || 'sin conexión'));
   showStatus('');
   tasks = data;
   render();
@@ -66,7 +66,7 @@ $('add-form').addEventListener('submit', async (e) => {
   const { data, error } = await db.from('tasks').insert({ title }).select().single();
   if (error) {
     input.value = title;
-    return showStatus('No se pudo guardar. Intenta de nuevo.');
+    return showStatus('No se pudo guardar. Detalle: ' + (error.message || error.code || 'sin conexión'));
   }
   upsertLocal(data);
 });
