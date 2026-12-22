@@ -1,9 +1,10 @@
 // Guarda la "cáscara" de la app para que abra rápido.
 // Las tareas siempre se piden a Supabase (necesitan internet).
-const CACHE = 'agenda-v5';
+const CACHE = 'agenda-v6';
 const FILES = [
   './', 'index.html', 'styles.css', 'app.js', 'config.js',
-  'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
+  'manifest.webmanifest', 'icons/icon.svg', 'icons/favicon-32.png', 'icons/apple-touch-icon.png',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png',
 ];
 
 self.addEventListener('install', (e) => {
