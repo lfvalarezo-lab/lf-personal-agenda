@@ -1,6 +1,6 @@
 # Estado actual
 
-**Última actualización:** 2026-12-22 · último commit de la app `55aef09` (paleta negro y naranja).
+**Última actualización:** 2026-12-22 · último commit de la app `55aef09` (paleta negro y naranja); memoria del proyecto en `7c4667d`.
 
 ## Funciona (confirmado por el dueño en su celular y PC)
 - Inicio de sesión, sincronización en vivo entre dispositivos.
@@ -15,6 +15,9 @@
 ## Verificado solo en pruebas simuladas (Playwright + Supabase falso)
 - 16 comprobaciones × 2 tamaños (celular y escritorio): login con error, resumen, grupos, agregar con fecha, editar título, quitar fecha, Escape, completar/deshacer, eliminar/deshacer/borrado real, enlace de Outlook, aviso sin conexión. Sin errores de consola.
 - Las pruebas vivían en la carpeta temporal de la sesión: **no están en el repo**.
+
+## Última sesión (2026-12-22)
+Ícono B (naranja sin placa), rediseño P1–P9, paleta Negro & Naranja y sistema de memoria (`CLAUDE.md` + `docs/`, D-16). Sin cambios en Supabase.
 
 ## Pendientes y problemas conocidos
 - **P10 gestos de deslizar:** aplazado (D-09).
