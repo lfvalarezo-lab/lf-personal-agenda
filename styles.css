@@ -1,23 +1,23 @@
 /* =====================================================================
-   Mi Agenda · sistema de diseño Graphite & Copper
+   Mi Agenda · sistema de diseño Negro & Naranja
    ===================================================================== */
 :root {
-  --bg: #17191D;
-  --surface: #24282E;
-  --elevated: #30363D;
-  --border: #3A4048;
-  --copper: #C78355;
-  --copper-pressed: #B87A4E;
-  --copper-light: #E0A477;
-  --copper-tint: rgb(199 131 85 / .16);
-  --on-copper: #17191D;
+  --bg: #000000;
+  --surface: #161616;
+  --elevated: #222222;
+  --border: #2E2E2E;
+  --copper: #F27405;
+  --copper-pressed: #D96503;
+  --copper-light: #FF8A2B;
+  --copper-tint: rgb(242 116 5 / .16);
+  --on-copper: #000000;
   --text: #F4F2EF;
   --text-2: #A5A7AA;
   --text-disabled: #6B7178;
   --done: #6BA58A;
-  --overdue: #D66C68;
-  --overdue-text: #E3847F;
-  --soon: #D8AD65;
+  --overdue: #EF5350;
+  --overdue-text: #FF7A75;
+  --soon: #E8C547;
   --no-date: #89919B;
 
   --font: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -277,7 +277,7 @@ h1, h2, h3, p { margin: 0; }
 /* =====================================================================
    Hojas inferiores, aviso con deshacer (P4, P5, P6)
    ===================================================================== */
-.backdrop { position: fixed; inset: 0; z-index: 40; background: rgb(10 11 13 / .6); animation: fade var(--t-sheet) var(--ease-out); }
+.backdrop { position: fixed; inset: 0; z-index: 40; background: rgb(0 0 0 / .7); animation: fade var(--t-sheet) var(--ease-out); }
 @keyframes fade { from { opacity: 0; } }
 .sheet {
   position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; max-height: 92dvh; overflow-y: auto;
